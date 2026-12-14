@@ -1,0 +1,262 @@
+// ============================================================================
+// BENGALURU WARD-LEVEL HEAT ANALYSIS, 2024-2025  (one script, one CSV)
+// ============================================================================
+// WHAT THIS SCRIPT DOES, IN PLAIN WORDS
+//   1. Loads the 369 ward polygons (2025 delimitation).
+//   2. Builds two "composite" temperature maps from Landsat 8 + 9 images taken
+//      in 2024 and 2025 only:
+//         - SUMMER      = March-May images   (all images from both years pooled)
+//         - POST-MONSOON = Oct-Nov images    (all images from both years pooled)
+//      A composite takes the MEDIAN value at every pixel across all clear
+//      images, which removes clouds and one-off weather.
+//   3. Builds the other layers for the SAME 2024-2025 period:
+//         - water        (Landsat MNDWI, per season)
+//         - greenness    (Sentinel-2 NDVI, per season)
+//         - built-up and tree cover (Dynamic World land cover, 2024-25)
+//         - night-time light (VIIRS monthly, 2024-25)
+//      plus ESA WorldCover 2021 built-up/tree cover as a cross-check only.
+//   4. Summarises every layer inside each ward and exports ONE CSV.
+//
+// HOW TO RUN
+//   - Paste into the Earth Engine Code Editor, check WARDS_ASSET below.
+//   - Look at the Console: scene counts and the data-quality checks.
+//   - Open the Tasks tab, click RUN on the export, then send me the CSV and a
+//     copy of the Console text.
+//
+// WHAT IS NOT IN THE CSV ON PURPOSE
+//   Derived columns (seasonal LST change, water change) are calculated in the
+//   Python analysis, so each number can be traced in one place.
+// ============================================================================
+
+// ---------------------------------------------------------------------------
+// 1. SETTINGS  (everything you might want to change is here)
+// ---------------------------------------------------------------------------
+var WARDS_ASSET = 'projects/urbanheatindex/assets/2025Wards';
+
+var START = '2024-01-01';        // first day included
+var END   = '2026-01-01';        // first day EXCLUDED (so this means "to 31 Dec 2025")
+
+var SUMMER_MONTHS = [3, 5];      // March to May
+var POST_MONSOON_MONTHS = [10, 11];  // October to November
+
+var WATER_THRESHOLD = 0.1;       // MNDWI above this = water
+var WORKING_CRS = 'EPSG:32643';  // UTM zone 43N, a metre-based projection for Bengaluru
+
+// ---------------------------------------------------------------------------
+// 2. LOAD WARDS
+// ---------------------------------------------------------------------------
+var wards = ee.FeatureCollection(WARDS_ASSET);
+print('Number of wards (should be 369):', wards.size());
+print('Example ward:', wards.first());
+
+// Ward area from the polygon geometry (km2). No typed-in values, so no typos.
+var wardsWithArea = wards.map(function (f) {
+  return f.set('Area_sqkm', f.geometry().area(1).divide(1e6));
+});
+
+// ---------------------------------------------------------------------------
+// 3. LANDSAT 8 + 9: LAND SURFACE TEMPERATURE AND WATER INDEX
+// ---------------------------------------------------------------------------
+// Remove clouds, cirrus, cloud shadow and snow using the QA_PIXEL band.
+function maskLandsat(img) {
+  var qa = img.select('QA_PIXEL');
+  var clear = qa.bitwiseAnd(1 << 1).eq(0)   // dilated cloud
+    .and(qa.bitwiseAnd(1 << 2).eq(0))       // cirrus
+    .and(qa.bitwiseAnd(1 << 3).eq(0))       // cloud
+    .and(qa.bitwiseAnd(1 << 4).eq(0))       // cloud shadow
+    .and(qa.bitwiseAnd(1 << 5).eq(0));      // snow
+  return img.updateMask(clear);
+}
+
+var landsatRaw = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
+  .merge(ee.ImageCollection('LANDSAT/LC09/C02/T1_L2'))
+  .filterBounds(wards)
+  .filterDate(START, END);
+
+function seasonOf(collection, months) {
+  return collection.filter(ee.Filter.calendarRange(months[0], months[1], 'month'));
+}
+
+var summerScenes = seasonOf(landsatRaw, SUMMER_MONTHS);
+var postScenes = seasonOf(landsatRaw, POST_MONSOON_MONTHS);
+
+// Scene counts BEFORE per-pixel cloud masking. Low numbers = noisy composite.
+print('Landsat scenes, summer (Mar-May 2024-25):', summerScenes.size());
+print('Landsat scenes, post-monsoon (Oct-Nov 2024-25):', postScenes.size());
+print('Summer scenes per year:',
+  ee.Dictionary({
+    y2024: summerScenes.filterDate('2024-01-01', '2025-01-01').size(),
+    y2025: summerScenes.filterDate('2025-01-01', '2026-01-01').size()
+  }));
+print('Post-monsoon scenes per year:',
+  ee.Dictionary({
+    y2024: postScenes.filterDate('2024-01-01', '2025-01-01').size(),
+    y2025: postScenes.filterDate('2025-01-01', '2026-01-01').size()
+  }));
+
+// Surface temperature in degrees Celsius.
+// Landsat Collection 2 stores temperature as scaled integers: K = DN*0.00341802 + 149.
+// Values outside 10-65 C are treated as errors and removed.
+function toLST(img) {
+  var lst = img.select('ST_B10').multiply(0.00341802).add(149.0).subtract(273.15).rename('LST');
+  var plausible = lst.gt(10).and(lst.lt(65));
+  return lst.updateMask(plausible);
+}
+
+// MNDWI = (Green - SWIR1) / (Green + SWIR1), using surface reflectance (Xu 2006).
+function toMNDWI(img) {
+  var sr = img.select(['SR_B3', 'SR_B6']).multiply(0.0000275).add(-0.2);
+  return sr.normalizedDifference(['SR_B3', 'SR_B6']).rename('MNDWI');
+}
+
+var summerLST = summerScenes.map(maskLandsat).map(toLST).median().rename('Summer_LST_C');
+var postLST = postScenes.map(maskLandsat).map(toLST).median().rename('PostMonsoon_LST_C');
+
+// Water = pixels whose median MNDWI is above the threshold, expressed as 0 or 100
+// so that the ward average of this layer is directly "percent of ward that is water".
+var summerWater = summerScenes.map(maskLandsat).map(toMNDWI).median()
+  .gt(WATER_THRESHOLD).multiply(100).rename('Summer_Water_Pct');
+var postWater = postScenes.map(maskLandsat).map(toMNDWI).median()
+  .gt(WATER_THRESHOLD).multiply(100).rename('PostMonsoon_Water_Pct');
+
+// ---------------------------------------------------------------------------
+// 4. SENTINEL-2: SEASONAL GREENNESS (NDVI)
+// ---------------------------------------------------------------------------
+// NDVI = (NIR - Red) / (NIR + Red). High = green vegetation, low = bare / built.
+// NDVI cannot tell trees from grass or crops, so it is called "greenness".
+var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
+  .filterBounds(wards)
+  .filterDate(START, END)
+  .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 40));
+
+// Scene Classification Layer: remove no-data, saturated, shadow, cloud, cirrus, snow.
+function toNDVI(img) {
+  var scl = img.select('SCL');
+  var bad = scl.eq(0).or(scl.eq(1)).or(scl.eq(3)).or(scl.eq(8))
+    .or(scl.eq(9)).or(scl.eq(10)).or(scl.eq(11));
+  return img.updateMask(bad.not()).normalizedDifference(['B8', 'B4']).rename('NDVI');
+}
+
+var summerNDVI = seasonOf(s2, SUMMER_MONTHS).map(toNDVI).median().rename('Summer_NDVI');
+var postNDVI = seasonOf(s2, POST_MONSOON_MONTHS).map(toNDVI).median().rename('PostMonsoon_NDVI');
+print('Sentinel-2 scenes, summer:', seasonOf(s2, SUMMER_MONTHS).size());
+print('Sentinel-2 scenes, post-monsoon:', seasonOf(s2, POST_MONSOON_MONTHS).size());
+
+// ---------------------------------------------------------------------------
+// 5. DYNAMIC WORLD LAND COVER (2024-2025): BUILT-UP, TREES, WATER
+// ---------------------------------------------------------------------------
+// Dynamic World labels every Sentinel-2 image at 10 m. We take the most common
+// label ("mode") at each pixel over 2024-2025.
+// Classes: 0 water, 1 trees, 2 grass, 3 flooded vegetation, 4 crops,
+//          5 shrub and scrub, 6 built, 7 bare, 8 snow and ice.
+var dw = ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1')
+  .filterBounds(wards)
+  .filterDate(START, END)
+  .select('label');
+print('Dynamic World images:', dw.size());
+var dwMode = dw.mode();
+
+var builtDW = dwMode.eq(6).multiply(100).rename('BuiltUp_DW_Pct');
+var treesDW = dwMode.eq(1).multiply(100).rename('Tree_DW_Pct');
+var waterDW = dwMode.eq(0).multiply(100).rename('Water_DW_Pct');
+
+// ESA WorldCover 2021 (10 m): used ONLY as a cross-check against Dynamic World.
+var worldCover = ee.ImageCollection('ESA/WorldCover/v200').first().select('Map');
+var builtWC = worldCover.eq(50).multiply(100).rename('BuiltUp_WC2021_Pct');
+var treesWC = worldCover.eq(10).multiply(100).rename('Tree_WC2021_Pct');
+
+// ---------------------------------------------------------------------------
+// 6. VIIRS NIGHT-TIME LIGHT (2024-2025)
+// ---------------------------------------------------------------------------
+// This measures LIGHT, not heat. It is an indicator of how intensely a ward is
+// developed and used. If the count printed below is 0, this dataset does not
+// reach 2025: tell me and I will switch to an alternative product.
+var viirs = ee.ImageCollection('NOAA/VIIRS/DNB/MONTHLY_V1/VCMCFG')
+  .filterDate(START, END)
+  .select('avg_rad');
+print('VIIRS monthly images (24 expected for 2024-25):', viirs.size());
+var viirsMean = viirs.mean().rename('VIIRS_Mean_Radiance');
+
+// ---------------------------------------------------------------------------
+// 7. SUMMARISE EACH LAYER INSIDE EACH WARD
+// ---------------------------------------------------------------------------
+// Each step reads the layer at its own natural pixel size, inside a metre-based
+// projection, and passes the wards (with all columns so far) to the next step.
+function zonal(image, collection, reducer, scale) {
+  return image.reduceRegions({
+    collection: collection,
+    reducer: reducer,
+    scale: scale,
+    crs: WORKING_CRS,
+    tileScale: 4
+  });
+}
+
+// (a) Land surface temperature: MEDIAN pixel in the ward, at 30 m.
+var step1 = zonal(ee.Image.cat([summerLST, postLST]), wardsWithArea, ee.Reducer.median(), 30);
+
+// (b) How many valid (cloud-free) 30 m pixels each ward actually has. A ward of
+//     area A km2 should have about A * 1,111 pixels. Far fewer = unreliable.
+var validPixels = ee.Image.cat([
+  summerLST.rename('Summer_LST_npx'),
+  postLST.rename('PostMonsoon_LST_npx')
+]);
+var step2 = zonal(validPixels, step1, ee.Reducer.count(), 30);
+
+// (c) Water: MEAN of the 0/100 water layer = percent of ward area that is water.
+var step3 = zonal(ee.Image.cat([summerWater, postWater]), step2, ee.Reducer.mean(), 30);
+
+// (d) Greenness: MEAN NDVI per ward, at 10 m.
+var step4 = zonal(ee.Image.cat([summerNDVI, postNDVI]), step3, ee.Reducer.mean(), 10);
+
+// (e) Land cover: MEAN of the 0/100 layers = percent of ward area, at 10 m.
+var step5 = zonal(
+  ee.Image.cat([builtDW, treesDW, waterDW, builtWC, treesWC]),
+  step4, ee.Reducer.mean(), 10);
+
+// (f) Night-time light: MEAN radiance per ward, at 500 m.
+var results = zonal(viirsMean, step5, ee.Reducer.mean(), 500);
+
+// ---------------------------------------------------------------------------
+// 8. DATA-QUALITY CHECKS (read these in the Console before trusting results)
+// ---------------------------------------------------------------------------
+print('Example result row:', results.first());
+print('Wards with NO valid summer LST pixels:',
+  results.filter(ee.Filter.eq('Summer_LST_npx', 0)).size());
+print('Wards with NO valid post-monsoon LST pixels:',
+  results.filter(ee.Filter.eq('PostMonsoon_LST_npx', 0)).size());
+
+// ---------------------------------------------------------------------------
+// 9. EXPORT
+// ---------------------------------------------------------------------------
+Export.table.toDrive({
+  collection: results,
+  description: 'Bengaluru_Wards_Heat_2024_2025',
+  folder: 'GEE_Exports',
+  fileFormat: 'CSV',
+  selectors: [
+    'ward_name', 'Corporation', 'Area_sqkm',
+    'Summer_LST_C', 'Summer_LST_npx',
+    'PostMonsoon_LST_C', 'PostMonsoon_LST_npx',
+    'Summer_NDVI', 'PostMonsoon_NDVI',
+    'Summer_Water_Pct', 'PostMonsoon_Water_Pct',
+    'BuiltUp_DW_Pct', 'Tree_DW_Pct', 'Water_DW_Pct',
+    'BuiltUp_WC2021_Pct', 'Tree_WC2021_Pct',
+    'VIIRS_Mean_Radiance'
+  ]
+});
+print('Export task created: open the Tasks tab (top right) and click RUN.');
+
+// ---------------------------------------------------------------------------
+// 10. MAP LAYERS (visual sanity check only)
+// ---------------------------------------------------------------------------
+Map.centerObject(wards, 11);
+var lstPalette = ['313695', '4575b4', '74add1', 'fdae61', 'f46d43', 'd73027', 'a50026'];
+Map.addLayer(summerLST.clip(wards), {min: 24, max: 42, palette: lstPalette}, 'Summer LST (C)');
+Map.addLayer(postLST.clip(wards), {min: 24, max: 42, palette: lstPalette}, 'Post-monsoon LST (C)');
+Map.addLayer(summerWater.selfMask().clip(wards), {palette: ['0000ff']}, 'Summer water (MNDWI)', false);
+Map.addLayer(summerNDVI.clip(wards), {min: -0.1, max: 0.8, palette: ['ffffff', '99b718', '056201']}, 'Summer NDVI', false);
+Map.addLayer(postNDVI.clip(wards), {min: -0.1, max: 0.8, palette: ['ffffff', '99b718', '056201']}, 'Post-monsoon NDVI', false);
+Map.addLayer(builtDW.selfMask().clip(wards), {palette: ['888888']}, 'Built-up (Dynamic World)', false);
+Map.addLayer(treesDW.selfMask().clip(wards), {palette: ['006400']}, 'Trees (Dynamic World)', false);
+Map.addLayer(wards.style({color: 'ffffff', fillColor: '00000000', width: 0.6}), {}, 'Ward boundaries');
