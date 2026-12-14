@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,float,amsmath,booktabs,longtable,xcolor,siunitx,caption,microtype,setspace,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\onehalfspacing
+
+\title{\textbf{Ward-Level Land Surface Temperature (LST) Analysis for Bengaluru}\\[0.4em]\large For the years 2024-25}
+\author{Vikhyat Rao}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Knowing where urban surface heat concentrates, and what it is associated with, is a prerequisite for targeted mitigation. I analysed land surface temperature (LST) across 369 wards of Bengaluru (719.1\,km$^2$), using Landsat~8/9 seasonal composites for summer (March--May) and post-monsoon (October--November) of 2024 and 2025, together with Sentinel-2 greenness (NDVI), ESA WorldCover, and Landsat-derived water cover (MNDWI). Ward LST ranges from 35.3 to 42.0\,\si{\celsius} in summer and every ward cools after the monsoon. Built-up fraction explains almost none of the ward-to-ward variation in summer LST  but half of it in the post-monsoon period. Green cover better explains the trends in summer LST , and the seasonal increase in NDVI explains most of the seasonal cooling. 
+Urban Heat is strongly clustered in parts of the city as indicated by Moran's I. Getis--Ord Gi$^*$ and Local Moran's $I$ identify 57 summer and 53 post-monsoon hot-spot wards, of which 29 are hot spots in both seasons. Water cover is small in most wards and shows no robust association with LST.
+\end{abstract}
+
+
+\section{Introduction}
+Surface temperature within a city varies with land cover, building density, vegetation, water and human activity. Ward-level administrative units are the scale at which many municipal decisions are taken, so ward-level maps of heat are directly useful for prioritisation. This study asks three questions for Bengaluru:
+\begin{enumerate}[nosep]
+\item \textbf{Where} do the heat clusters lie during the summer and post-monsoon?
+\item \textbf{What} land-cover characteristics are associated with higher or lower surface temperature?
+\item \textbf{How robust} are the clusters, i.e.\ which wards are hot in both seasons?
+\end{enumerate}
+The analysis is exploratory and correlational. We use satellite-derived land surface temperature, which is not the same as the air temperature experienced by residents. 
+
+\section{Study Area and Data}
+\subsection{Wards}
+We used the 2025 ward delimitation of Bengaluru, supplied as a GeoJSON polygon layer of 369 wards grouped into five corporations (Central 63, East 50, North 72, South 72, West 112). The summed ward area, computed from the polygon geometry, is 719.1\,km$^2$. At the 30\,m grid of the Landsat LST product (900\,m$^2$ per cell) this corresponds to roughly 800,000 cells. 
+
+\subsection{Satellite and derived variables}
+All raster processing was carried out in Google Earth Engine (GEE), and ward statistics were exported to a single table. 
+
+\begin{table}[!htb]
+\centering\small
+\caption{Variables used.}\label{tab:vars}
+\begin{tabular}{p{3.0cm}p{4.4cm}p{7.0cm}}
+\toprule
+Variable & Source & Notes \\
+\midrule
+Summer LST & Landsat 8/9  & Median composite of all clear March--May images of 2024 and 2025  \\
+Post-monsoon LST & Landsat 8/9 & Median composite of October--November images, 2024 and 2025. \\
+$\Delta$LST & Derived & Post-monsoon minus summer ward LST; negative values denote seasonal cooling. \\
+NDVI  & Sentinel-2  & Seasonal median NDVI composite at a 10\,m resolution. \\
+Water & Landsat 8/9 & Seasonal median MNDWI; water present where MNDWI $>0.1$ \\
+Built-up and tree cover  & ESA WorldCover  & 10\,m; percent of ward area. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Derived indices}
+Open water was mapped with the Modified Normalised Difference Water Index (MNDWI), computed from Landsat surface reflectance and greenness with the Normalised Difference Vegetation Index (NDVI)  from Sentinel-2:
+\begin{align}
+\mathrm{MNDWI} &= \frac{\rho_{\mathrm{Green}}-\rho_{\mathrm{SWIR1}}}{\rho_{\mathrm{Green}}+\rho_{\mathrm{SWIR1}}},\\
+\mathrm{NDVI} &= \frac{\rho_{\mathrm{NIR}}-\rho_{\mathrm{Red}}}{\rho_{\mathrm{NIR}}+\rho_{\mathrm{Red}}}.
+\end{align}
+Positive MNDWI values highlight open water, and pixels above 0.1 were classed as water. NDVI is high for green vegetation and low for bare and built surfaces; it cannot distinguish trees from grass or shrubs, so we call it \emph{greenness}, not exactly tree cover. Built-up and tree area come from ESA WorldCover.
+
+\subsection{Tree census}
+The census records 702{,}109 trees of 236 named species or groups (24\% are classed ``Others''). It covers 262 wards; 107 wards (130\,km$^2$, 18\% of the city's area) have no census trees, most of them in West (59) and North (27) (Table~\ref{tab:census}).
+
+It is important to note that the Bengaluru Tree Census, which has been undertaken by the BBMP (Bruhat Bengaluru Mahanagara Palike) and its forest wing, covers roadside trees and park trees but do not enumerate major green spots such as Lalbagh or Cubbon park as they come under the Horticultural Department's authority. Even major private and institutional campuses are left out of the count.
+
+Hence, we stuck to using satellite derived data throughout this analysis. 
+
+
+
+\begin{table}[!htb]
+\centering\small
+\caption{Tree census coverage by corporation | July 2026.}\label{tab:census}
+\input{tables/census.tex}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figs/fig10_tree_census_vs_satellite.png}
+\caption{Census trees per km$^2$, satellite tree cover.}\label{fig:census}
+\end{figure}
+
+
+\section{Methods}
+\subsection{Statistical analysis}
+By calculating the Pearson correlation ($r$), which measures the strength and direction of a linear relationship between two continuous variables, and Spearman rank correlation ($\rho$), which measures the strength and direction of a monotonic relationship. For simple and multiple linear regression, $R^2$ is the proportion of between-ward variance in the response explained by the predictor(s). Pearson coefficients are highly sensitive to extreme values hence Spearman coefficients are reported alongside them because variables such as water availability and built up density are heavily skewed across wards.
+
+\subsection{Global spatial autocorrelation: Moran's $I$}
+Moran's $I$ summarises whether similar values occur next to each other across the whole study area. 
+\begin{equation}
+I=\frac{\sum_i\sum_j w_{ij}z_i z_j}{\sum_i z_i^2}.
+\end{equation}
+ Values toward $+1$ indicate clustering of like values whereas, values toward $-1$ indicate a checkerboard pattern. Values near 0 indicate scattering and randomness.
+
+\subsection{Getis--Ord Gi$^*$}
+The Gi$^*$ statistic tests, for each ward, whether the ward together with its neighbours has a sum of values higher or lower than expected by chance given the city-wide distribution. 
+\begin{equation}
+G_i^*=\frac{\sum_j w_{ij}x_j-\bar{X}\sum_j w_{ij}}{S\sqrt{\left[n\sum_j w_{ij}^2-\left(\sum_j w_{ij}\right)^2\right]/(n-1)}},
+\end{equation}
+where $\bar{X}$ and $S$ are the mean and standard deviation of $x$. The result is a $z$-score. We classify $z\ge2.58$ and $z\ge1.96$ as hot spots at 99\% and 95\% confidence, and the corresponding negative values as cold spots. Hot and cold are relative to the city mean: a cold spot is cooler than typical for Bengaluru, not cold in absolute terms.
+
+\subsection{Local Moran's $I$}
+Local Moran's $I$ asks a different question: is a ward similar to, or different from, its neighbours? Using standardised values, $I_i=z_i\sum_j w_{ij}z_j$. Significant wards are assigned to one of four classes by the sign of $z_i$ and of the neighbourhood average: High--High (hot ward in a hot area), Low--Low (cool in cool), High--Low (hot ward surrounded by cooler wards) and Low--High (cool ward surrounded by hotter wards). High--High and Low--Low largely correspond to Gi$^*$ hot and cold spots; the two outlier classes are the additional information Local Moran's $I$ provides.
+
+\subsection{Persistent hot spots}
+A ward is a \emph{persistent hot spot} if it is a Gi$^*$ hot spot ($z\ge1.96$) for both summer LST and post-monsoon LST.
+
+
+
+\section{Results}
+\subsection{Descriptive statistics}
+Ward-level descriptive statistics are given in Table~\ref{tab:desc}. Summer LST is high everywhere (35.3--42.0\,\si{\celsius}, mean 39.0\,\si{\celsius}) with a standard deviation of about 1.1\,\si{\celsius}; post-monsoon LST has a similar spread (SD 1.2\,\si{\celsius}) around a lower mean (34.3\,\si{\celsius}). Every ward cools between the two seasons ($\Delta$LST from $-$8.3 to $-$2.8\,\si{\celsius}, mean $-$4.7\,\si{\celsius}). The two seasons' LST are correlated ($r=0.64$), so hotter wards in summer tend to remain hotter after the monsoon, though not tightly. Greenness rises in most wards after the monsoon (mean NDVI 0.23 in summer, 0.27 post-monsoon).
+
+\begin{table}[!htb]
+\centering\small
+\caption{Descriptive statistics of ward-level variables ($n=369$ wards).}\label{tab:desc}
+\input{tables/desc.tex}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figs/fig01_lst_maps.png}
+\caption{Ward-level land surface temperature for summer (March--May) and post-monsoon (October--November), and the seasonal change.}\label{fig:lst}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figs/fig02_greenness_maps.png}
+\caption{Ward-mean Sentinel-2 NDVI for summer and post-monsoon, and the seasonal change.}\label{fig:ndvi}
+\end{figure}
+
+\subsection{What goes with heat}
+
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Pearson ($r$) and Spearman ($\rho$) correlations between predictors (rows) and responses (columns).}\label{tab:corr}
+\input{tables/corr.tex}
+\end{table}
+
+\textbf{Built-up fraction} is almost unrelated to summer LST ($r=0.19$, $R^2=0.03$, about 0.11\,\si{\celsius} per 10 percentage points) but strongly related to post-monsoon LST ($r=0.71$, $R^2=0.50$, about 0.44\,\si{\celsius} per 10 points) and to the degree of seasonal cooling ($r=0.65$, $R^2=0.43$; denser wards cool less). 
+
+\textbf{Greenness} explains summer LST much better than built-up fraction: $r=$-$0.60$, $R^2=0.36$, about $-$0.88\,\si{\celsius} lower per $+0.1$ NDVI. Built-up fraction and NDVI together explain 54\% of the variance in summer LST, and adding summer water raises this to 60\%. Post-monsoon, NDVI ($R^2=0.58$) again outperforms built-up fraction, and adding built-up fraction to NDVI gives no improvement ($R^2=0.58$). Greenness and built-up fraction are themselves strongly related ($r=$-$0.77$), but built-up fraction says little about summer heat on its own, which implies that the condition of the non-built land matters.
+\\
+
+\begin{table}[!htb]
+\centering\small
+\caption{Variance explained ($R^2$) by regression models of ward LST}\label{tab:models}
+\input{tables/models.tex}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figs/fig08_scatter_drivers.png}
+\caption{Ward-level relationships between LST, built-up fraction and NDVI.}\label{fig:scatter}
+\end{figure}
+
+\subsection{Seasonal cooling and seasonal greening}
+The strongest relationship in the data is between the seasonal change in NDVI and the seasonal change in LST (Figure~\ref{fig:scatter}c): $r=$-$0.84$ and $R^2=0.71$, about $-$1.55\,\si{\celsius} per $+0.1$ NDVI, with residual SD 0.51\,\si{\celsius}. Wards that green up most after the monsoon cool most. Once the NDVI change is known, built-up fraction adds nothing ($R^2$ stays at 0.71). Ward area is also related to the seasonal change ($r=$-$0.71$: large, peripheral wards cool more), but area, built-up fraction and greenness are intertwined: small wards are dense and central ($r=$-$0.75$ between area and built-up fraction), so these effects cannot be separated with ward averages.
+
+
+
+\subsection{Water cover}
+Water is present in 92 wards in summer and 130 post-monsoon; 239 wards have none in either season. Amounts are small: the median among the wards with summer water is 0.82\% of ward area and 42 wards exceed 1\%. The largest are 53 - Jaraganahalli (19.7\%), 60 - Bilekahalli (18.9\%) and 7 - K Kamaraj Ward (15.8\%).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figs/fig04_water_maps.png}
+\caption{Water cover by ward : summer, post-monsoon, and the change.}\label{fig:watermap}
+\end{figure}
+
+Among the 92 wards with summer water (Figure~\ref{fig:watersc}a), more water goes with lower summer LST: $r=$-$0.21$ ($p=0.045$), about $-$0.68\,\si{\celsius} per 10 percentage points. This is not robust: the rank correlation is weak and not significant ($\rho=$-$0.08$, $p=0.45$). Post-monsoon water and LST are not significantly related in the 130 wards with water ($r=$-$0.09$, $p=0.29$). Water cover increased after the monsoon in 115 wards and decreased in 8;. Across all 369 wards, rank correlations between water and post-monsoon LST are negative ($\rho=$-$0.34$) because wards with any water tend to be cooler, but most wards have none, and water wards differ from others in other ways.
+\\
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figs/fig09_water_scatter.png}
+\caption{Water cover against LST. Each panel uses only the wards with water.}\label{fig:watersc}
+\end{figure}
+
+\subsection{Global spatial autocorrelation}
+All variables except summer water cover show strong, significant positive spatial autocorrelation (Table~\ref{tab:moran}). Clustering is strongest for the seasonal changes ($I=0.61$ for $\Delta$LST and 0.60 for $\Delta$NDVI) and substantial for summer ($0.45$) and post-monsoon LST ($0.47$), so heat is clustered and not randomly distributed. Water cover is not clustered ($I=0.00$, $p=0.86$).
+
+\begin{table}[!htb]
+\centering\small
+\caption{Global Moran's $I$ }\label{tab:moran}
+\input{tables/moran.tex}
+\end{table}
+
+\subsection{Hot and cold spots}
+Table~\ref{tab:gi} and Figure~\ref{fig:gi} show the Gi$^*$ classification. In summer there are 57 hot-spot wards (26 at 99\%) and 59 cold-spot wards; post-monsoon there are 53 hot-spot (30 at 99\%) and 53 cold-spot wards. The summer hot spots lie mainly along the western edge and in the south of the city, with a band of cold spots running through the centre-north and east. After the monsoon the hot spots shift to compact clusters in the centre and west, and most of the northern part of the city is a cold spot. The seasonal change shows the reverse of the periphery: the central core has the least cooling (51 hot-spot wards for $\Delta$LST) and much of the periphery cools most (74 cold-spot wards).
+
+\begin{table}[!htb]
+\centering\small
+\caption{Number of wards in each Gi$^*$ class.}\label{tab:gi}
+\input{tables/gi.tex}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figs/fig05_gistar_maps.png}
+\caption{Getis--Ord Gi$^*$ hot and cold spots for summer LST, post-monsoon LST and the seasonal LST change.}\label{fig:gi}
+\end{figure}
+
+Local Moran's $I$ (Table~\ref{tab:lisa}, Figure~\ref{fig:lisa}) agrees closely, with 57 High--High and 59 Low--Low wards for summer and 51 and 55 post-monsoon. The outlier classes are rare: 7 High--Low and 2 Low--High wards in summer, 6 and 3 post-monsoon. High--Low wards, which are hotter than their surroundings, are candidates for local explanations such as an industrial or bare-land patch, and Low--High wards for local cooling features such as parks or lakes.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Number of wards in each Local Moran's $I$ class ($p<0.05$).}\label{tab:lisa}
+\input{tables/lisa.tex}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.85\linewidth]{figs/fig06_local_morans_maps.png}
+\caption{Local Moran's $I$ clusters and outliers ($p<0.05$).}\label{fig:lisa}
+\end{figure}
+
+\subsection{Persistent hot spots}
+29 wards are Gi$^*$ hot spots in both seasons (Figure~\ref{fig:persist}). A further 28 are hot spots in summer only and 24 after the monsoon only. By corporation (Table~\ref{tab:corp}), the persistent hot spots are in Central (10), North (8), West (6) and South (5); none are in East. The strongest, ranked by post-monsoon $z$-score, are 40 - Shakthi Nagar, 41 - Periyar Nagar, 45 - Kushal Nagar and 27 - K.G.Halli. The persistent hot spots are denser, less green and smaller than the city average: mean built-up fraction 92.2\% against 77.5\%, mean summer NDVI 0.17 against 0.23, mean ward area 0.67\,km$^2$ against 1.95\,km$^2$, and mean LST of 40.2\,\si{\celsius} (summer) and 36.0\,\si{\celsius} (post-monsoon) against city means of 39.0 and 34.3\,\si{\celsius}.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.62\linewidth]{figs/fig07_persistent_hotspots.png}
+\caption{Wards that are Gi$^*$ hot spots in summer LST only, post-monsoon LST only, and both seasons (persistent hot spots).}\label{fig:persist}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Summary by corporation. LST in \si{\celsius}. ``Hot'' columns count Gi$^*$ hot-spot wards ($z\ge1.96$) in summer and post-monsoon; ``Both'' counts persistent hot spots.}\label{tab:corp}
+\input{tables/corp.tex}
+\end{table}
+
+
+\section{Conclusion}
+
+Bengaluru's surface heat is spatially clustered rather than random (Moran's I $\approx$ 0.45–0.47 for summer and post-monsoon LST), and the clusters are explained mainly by what covers the ground and how green it is, not by built-up area alone.
+
+\subsection{What drives high surface temperature.}
+In summer, LST is high almost everywhere (mean $39.0\,^\circ\text{C}$), and built-up fraction explains little of the ward-to-ward difference ($R^2 = 0.03$). Greenness explains considerably more ($R^2 = 0.36$), and the two together explain $54\%$. After the monsoon, built-up fraction becomes a strong predictor ($R^2 = 0.50$), and the seasonal rise in NDVI explains most of the seasonal cooling ($R^2 = 0.71$). The data are consistent with dry, unbuilt land heating almost as much as built surfaces in summer, while wet soil and regrowing vegetation cool it after the rains. This is correlational, and NDVI cannot separate shading, evaporation and soil moisture. The 29 persistent hot spots, concentrated in Central and North Bengaluru, are small ($0.67\,\text{km}^2$ on average), densely built ($92\%$ built-up), sparsely green (NDVI $0.17$, $6\%$ tree cover) and $1.2\,^\circ\text{C}$ hotter than the city mean in summer. They also receive the least seasonal relief.
+
+
+\subsection{What cool wards have in common}
+The coolest wards, such as Sadashiva Nagara ($35.3\,^\circ\text{C}$ in summer, $60\%$ tree cover, NDVI $0.45$), combine high canopy cover and greenness with a lower built-up share. Wards that are cold spots in both seasons average $61\%$ built-up and $30\%$ tree cover, against $78\%$ and $14\%$ citywide. Water adds a modest benefit in some wards, but it covers under $1\%$ of most wards, and our ward-level analysis finds no robust association with LST. These wards are cool in summer, when the city is hottest, which is the season that matters most for heat exposure.
+
+
+
+\subsection{Lessons for built-up wards and new development}
+Our data do not test interventions, but the patterns point in a consistent direction:
+\begin{itemize}[leftmargin=1.5em, itemsep=0.4em]
+    \item The dense wards cool the least after the monsoon, so greening them is the most suitable action. Priorities would be street and park trees, retained canopy, and vegetated or reflective surfaces where space is scarce.
+    \item Summer heat depends on the condition of the unbuilt land. Leaving land bare or dry may do little, so new neighborhoods should keep and maintain vegetated open space rather than only reduce the build-up share.
+    \item Lakes and tanks may help locally, but their effect should be tested with distance-to-water analysis rather than ward fractions.
+    \item The 29 persistent hot spots are the natural first candidates for field study and targeted action.
+\end{itemize}
+
+
+\section*{Data}
+Public datasets such as the Landsat 8/9, Sentinel 2 and ESA WorldCover were derived from rasters using Google Earth Engine. 
+
+The GEE script, Python analysis script and 2025 delimited ward boundaries are available in the following github repository : \href{https://github.com/vikhyatrao/remote-sensing-project}{Link}
+
+\section{Persistent hot-spot wards}
+Wards that are Gi$^*$ hot spots ($z\ge1.96$) in both summer and post-monsoon LST.
+{\small
+\input{tables/persist.tex}
+}
+
+\end{document}
