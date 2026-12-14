@@ -1,0 +1,370 @@
+id,ac_no,ac,,Assembly,ward_id,Corporation,corporation_id,ward_name
+ward_369_final.1,163,Shanthinagar,,163 - Shanthinagar,24,Central,1,24 - Agaram
+ward_369_final.2,174,Mahadevapura,,174 - Mahadevapura,46,East,3,46 - Yamalur
+ward_369_final.3,150,Yelahanka,,150 - Yelahanka,2,North,2,2 - Akash Ward
+ward_369_final.4,152,Byatarayanapura,,152 - Byatarayanapura,21,North,2,21 - Kogilu
+ward_369_final.5,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,25,West,5,25 - Vinayaka Layout
+ward_369_final.6,153,Yeshwanthapura,,153 - Yeshwanthapura,16,West,5,16 - Ullal
+ward_369_final.7,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,24,West,5,24 - Jnana Bharathi Ward
+ward_369_final.8,168,Chamrajapet,,168 - Chamrajapet,46,Central,1,46 - Cheluvadi Palya
+ward_369_final.9,169,Chickpet,,169 - Chickpet,43,Central,1,43 - Devaraj Urs Ward
+ward_369_final.10,152,Byatarayanapura,,152 - Byatarayanapura,13,North,2,13 - Kodigehalli
+ward_369_final.11,151,K.R. Pura,,151 - K.R. Pura,16,East,3,16 - Kotthur
+ward_369_final.12,151,K.R. Pura,,151 - K.R. Pura,14,East,3,14 - K.R Pura
+ward_369_final.15,165,Rajajinagar,,165 - Rajajinagar,64,West,5,64 - Shivanagara
+ward_369_final.13,176,Bangalore South,,176 - Bangalore South,36,South,4,36 - Beguru
+ward_369_final.14,151,K.R. Pura,,151 - K.R. Pura,5,East,3,5 - Hoysala Nagara East
+ward_369_final.16,173,Jayanagar,,173 - Jayanagar,7,South,4,7 - Byrasandra
+ward_369_final.19,151,K.R. Pura,,151 - K.R. Pura,15,East,3,15 - Ramamurthy Nagara
+ward_369_final.17,162,Shivajinagar,,162 - Shivajinagar,5,Central,1,5 - Shivajinagar
+ward_369_final.18,172,B.T.M Layout,,172 - B.T.M Layout,29,South,4,29 - Kormangala West
+ward_369_final.32,169,Chickpet,,169 - Chickpet,41,Central,1,41 - V.V Puram
+ward_369_final.20,173,Jayanagar,,173 - Jayanagar,8,South,4,8 - Tilak Nagara
+ward_369_final.21,163,Shanthinagar,,163 - Shanthinagar,23,Central,1,23 - Jogpalya
+ward_369_final.22,165,Rajajinagar,,165 - Rajajinagar,65,West,5,65 - Manjunath Nagara
+ward_369_final.23,165,Rajajinagar,,165 - Rajajinagar,66,West,5,66 - Sane Guruvana Halli
+ward_369_final.24,166,Govindraj Nagar,,166 - Govindraj Nagar,77,West,5,77 - Maruthi Mandira Ward
+ward_369_final.25,160,Sarvagnanagar,,160 - Sarvagnanagar,34,North,2,34 - Subbayanapalya
+ward_369_final.26,153,Yeshwanthapura,,153 - Yeshwanthapura,20,West,5,20 - Hemmigepura
+ward_369_final.27,151,K.R. Pura,,151 - K.R. Pura,8,East,3,8 - T.C Palya
+ward_369_final.28,174,Mahadevapura,,174 - Mahadevapura,47,East,3,47 - Bellanduru
+ward_369_final.29,166,Govindraj Nagar,,166 - Govindraj Nagar,71,West,5,71 - Thimmenahalli
+ward_369_final.30,171,Padmanabanagar,,171 - Padmanabanagar,2,South,4,2 - Kadirenahalli
+ward_369_final.31,157,Malleshwaram,,157 - Malleshwaram,48,West,5,48 - Mathikere
+ward_369_final.33,161,C.V. Raman Nagar,,161 - C.V. Raman Nagar,20,Central,1,20 - Kodihalli
+ward_369_final.34,155,Dasarahalli,,155 - Dasarahalli,71,North,2,71 - Nele Maheshwaramma Temple Ward
+ward_369_final.35,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,34,West,5,34 - Peenya
+ward_369_final.36,155,Dasarahalli,,155 - Dasarahalli,7,West,5,7 - Rajagopala Nagara
+ward_369_final.37,167,Vijayanagar,,167 - Vijayanagar,93,West,5,93 - Avalahalli
+ward_369_final.38,151,K.R. Pura,,151 - K.R. Pura,2,East,3,2 - Horamavu
+ward_369_final.39,151,K.R. Pura,,151 - K.R. Pura,4,East,3,4 - Babusab Palya
+ward_369_final.40,151,K.R. Pura,,151 - K.R. Pura,20,East,3,20 - A Narayanapura
+ward_369_final.41,151,K.R. Pura,,151 - K.R. Pura,27,East,3,27 - Vibhootipura
+ward_369_final.42,176,Bangalore South,,176 - Bangalore South,39,South,4,39 - Gottigere
+ward_369_final.43,175,Bommanahalli,,175 - Bommanahalli,54,South,4,54 - Kengal Hanumanthaiah South
+ward_369_final.44,159,Pulakeshinagar,,159 - Pulakeshinagar,40,North,2,40 - Shakthi Nagar
+ward_369_final.45,150,Yelahanka,,150 - Yelahanka,3,North,2,3 - Yelahanka Old Town
+ward_369_final.46,160,Sarvagnanagar,,160 - Sarvagnanagar,37,North,2,37 - Jeevanahalli
+ward_369_final.47,164,Gandhinagara,,164 - Gandhinagara,55,Central,1,55 - Bhuvaneshwari Nagar
+ward_369_final.48,151,K.R. Pura,,151 - K.R. Pura,1,East,3,1 - K Narayanapura
+ward_369_final.49,167,Vijayanagar,,167 - Vijayanagar,88,West,5,88 - Sangolli Rayanna Ward
+ward_369_final.50,167,Vijayanagar,,167 - Vijayanagar,87,West,5,87 - K.P Agrahara
+ward_369_final.51,171,Padmanabanagar,,171 - Padmanabanagar,4,South,4,4 - Banashankari Temple Ward
+ward_369_final.52,172,B.T.M Layout,,172 - B.T.M Layout,20,South,4,20 - Madiwala
+ward_369_final.53,174,Mahadevapura,,174 - Mahadevapura,39,East,3,39 - Hagaduru
+ward_369_final.54,161,C.V. Raman Nagar,,161 - C.V. Raman Nagar,13,Central,1,13 - Krishnaiahnapalya
+ward_369_final.55,164,Gandhinagara,,164 - Gandhinagara,63,Central,1,63 - Okalipuram
+ward_369_final.56,159,Pulakeshinagar,,159 - Pulakeshinagar,39,North,2,39 - Kaval Byrasandra
+ward_369_final.57,176,Bangalore South,,176 - Bangalore South,45,South,4,45 - Konanakunte
+ward_369_final.58,171,Padmanabanagar,,171 - Padmanabanagar,5,South,4,5 - Kane Muneshwara Ward
+ward_369_final.59,158,Hebbal,,158 - Hebbal,58,North,2,58 - Nagashettyhalli
+ward_369_final.60,161,C.V. Raman Nagar,,161 - C.V. Raman Nagar,9,Central,1,9 - Hoysala Nagara Central
+ward_369_final.72,159,Pulakeshinagar,,159 - Pulakeshinagar,42,North,2,42 - Aruna Asif Ali Ward
+ward_369_final.73,153,Yeshwanthapura,,153 - Yeshwanthapura,52,South,4,52 - Talagattapura
+ward_369_final.61,173,Jayanagar,,173 - Jayanagar,9,South,4,9 - N.A.L Layout
+ward_369_final.62,174,Mahadevapura,,174 - Mahadevapura,45,East,3,45 - Marathahalli
+ward_369_final.63,174,Mahadevapura,,174 - Mahadevapura,33,East,3,33 - S.M Krishna Ward
+ward_369_final.64,155,Dasarahalli,,155 - Dasarahalli,9,West,5,9 - Srigandhanagar
+ward_369_final.65,173,Jayanagar,,173 - Jayanagar,13,South,4,13 - Marenahalli South
+ward_369_final.71,176,Bangalore South,,176 - Bangalore South,44,South,4,44 - Harinagar
+ward_369_final.66,170,Basavanagudi,,170 - Basavanagudi,102,West,5,102 - Hanumanthanagar
+ward_369_final.67,159,Pulakeshinagar,,159 - Pulakeshinagar,41,North,2,41 - Periyar Nagar
+ward_369_final.68,151,K.R. Pura,,151 - K.R. Pura,25,East,3,25 - L.B Shastri Nagar
+ward_369_final.69,175,Bommanahalli,,175 - Bommanahalli,59,South,4,59 - Vijaya Bank Layout
+ward_369_final.70,176,Bangalore South,,176 - Bangalore South,40,South,4,40 - Anjanapura
+ward_369_final.74,172,B.T.M Layout,,172 - B.T.M Layout,27,South,4,27 - Sri Lakshmi Devi Ward
+ward_369_final.75,160,Sarvagnanagar,,160 - Sarvagnanagar,35,North,2,35 - Kammanahalli
+ward_369_final.81,172,B.T.M Layout,,172 - B.T.M Layout,21,South,4,21 - Chikka Adugodi
+ward_369_final.76,172,B.T.M Layout,,172 - B.T.M Layout,18,South,4,18 - Viswamanava Kuvempu Ward
+ward_369_final.77,157,Malleshwaram,,157 - Malleshwaram,54,West,5,54 - Subedarpalya
+ward_369_final.99,176,Bangalore South,,176 - Bangalore South,51,South,4,51 - Subramanyapura
+ward_369_final.100,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,35,West,5,35 - Goraguntepalya
+ward_369_final.101,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,28,West,5,28 - Kottegepalya
+ward_369_final.78,155,Dasarahalli,,155 - Dasarahalli,3,West,5,3 - Nelagadaranahalli
+ward_369_final.79,159,Pulakeshinagar,,159 - Pulakeshinagar,45,North,2,45 - Kushal Nagar
+ward_369_final.80,163,Shanthinagar,,163 - Shanthinagar,29,Central,1,29 - Austin Town
+ward_369_final.82,156,Mahalakshmi Layout,,156 - Mahalakshmi Layout,38,West,5,38 - Nandini Layout
+ward_369_final.83,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,22,West,5,22 - Bangarappa Nagara
+ward_369_final.84,150,Yelahanka,,150 - Yelahanka,5,North,2,5 - Yelahanka Satellite Town
+ward_369_final.85,157,Malleshwaram,,157 - Malleshwaram,57,West,5,57 - Kuvempu Ward
+ward_369_final.86,166,Govindraj Nagar,,166 - Govindraj Nagar,73,West,5,73 - Dr. Vishnuvardhan Ward
+ward_369_final.87,171,Padmanabanagar,,171 - Padmanabanagar,107,West,5,107 - Dharmagiri Ward
+ward_369_final.88,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,27,West,5,27 - Srigandada Kaval
+ward_369_final.89,160,Sarvagnanagar,,160 - Sarvagnanagar,25,North,2,25 - Govindapura
+ward_369_final.90,166,Govindraj Nagar,,166 - Govindraj Nagar,81,West,5,81 - Nayanda Halli
+ward_369_final.91,173,Jayanagar,,173 - Jayanagar,10,South,4,10 - Abdul Kalam Nagar
+ward_369_final.92,174,Mahadevapura,,174 - Mahadevapura,49,East,3,49 - Shivanasamudra Ward
+ward_369_final.93,175,Bommanahalli,,175 - Bommanahalli,62,South,4,62 - Devarachikkanahalli
+ward_369_final.94,161,C.V. Raman Nagar,,161 - C.V. Raman Nagar,17,Central,1,17 - Kaggadasapura
+ward_369_final.95,176,Bangalore South,,176 - Bangalore South,43,South,4,43 - Bheereshwara Nagar
+ward_369_final.96,176,Bangalore South,,176 - Bangalore South,42,South,4,42 - RBI Layout
+ward_369_final.97,162,Shivajinagar,,162 - Shivajinagar,1,Central,1,1 - Ramaswamy Palya
+ward_369_final.98,174,Mahadevapura,,174 - Mahadevapura,28,East,3,28 - Byrathi
+ward_369_final.102,155,Dasarahalli,,155 - Dasarahalli,72,North,2,72 - Dasarahalli
+ward_369_final.103,166,Govindraj Nagar,,166 - Govindraj Nagar,69,West,5,69 - Agrahara Dasarahalli
+ward_369_final.140,170,Basavanagudi,,170 - Basavanagudi,97,West,5,97 - Srinivasa Nagara
+ward_369_final.104,152,Byatarayanapura,,152 - Byatarayanapura,16,North,2,16 - Amruthahalli
+ward_369_final.105,171,Padmanabanagar,,171 - Padmanabanagar,1,South,4,1 - Padmanabhanagara
+ward_369_final.106,167,Vijayanagar,,167 - Vijayanagar,86,West,5,86 - Vidyaranyanagara
+ward_369_final.107,162,Shivajinagar,,162 - Shivajinagar,4,Central,1,4 - Sampangirama Nagar
+ward_369_final.108,162,Shivajinagar,,162 - Shivajinagar,8,Central,1,8 - Halasuru
+ward_369_final.133,167,Vijayanagar,,167 - Vijayanagar,89,West,5,89 - Bapuji Nagara
+ward_369_final.109,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,26,West,5,26 - Mallathahalli
+ward_369_final.110,155,Dasarahalli,,155 - Dasarahalli,69,North,2,69 - Bagalagunte
+ward_369_final.111,151,K.R. Pura,,151 - K.R. Pura,11,East,3,11 - Basavanapura
+ward_369_final.112,156,Mahalakshmi Layout,,156 - Mahalakshmi Layout,41,West,5,41 - Nagapura
+ward_369_final.113,166,Govindraj Nagar,,166 - Govindraj Nagar,79,West,5,79 - Nagarbhavi
+ward_369_final.114,151,K.R. Pura,,151 - K.R. Pura,10,East,3,10 - Medahalli
+ward_369_final.115,155,Dasarahalli,,155 - Dasarahalli,4,West,5,4 - Parvathi Nagar
+ward_369_final.116,153,Yeshwanthapura,,153 - Yeshwanthapura,15,West,5,15 - Byadarahalli
+ward_369_final.117,171,Padmanabanagar,,171 - Padmanabanagar,6,South,4,6 - Gowdanapalya
+ward_369_final.118,151,K.R. Pura,,151 - K.R. Pura,18,East,3,18 - Dooravaninagar
+ward_369_final.119,174,Mahadevapura,,174 - Mahadevapura,29,East,3,29 - Hoodi
+ward_369_final.120,165,Rajajinagar,,165 - Rajajinagar,60,West,5,60 - Prakash Nagara
+ward_369_final.121,165,Rajajinagar,,165 - Rajajinagar,58,West,5,58 - Dayanand Nagara
+ward_369_final.217,175,Bommanahalli,,175 - Bommanahalli,55,South,4,55 - Puttenahalli
+ward_369_final.122,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,23,West,5,23 - Rajarajeshwari Nagara
+ward_369_final.123,169,Chickpet,,169 - Chickpet,33,Central,1,33 - Dharmaraya Swamy Temple Ward
+ward_369_final.124,166,Govindraj Nagar,,166 - Govindraj Nagar,70,West,5,70 - Dr Rajkumar Ward
+ward_369_final.125,172,B.T.M Layout,,172 - B.T.M Layout,19,South,4,19 - New Tavarekere
+ward_369_final.126,161,C.V. Raman Nagar,,161 - C.V. Raman Nagar,14,Central,1,14 - Nagavarapalya
+ward_369_final.127,157,Malleshwaram,,157 - Malleshwaram,49,West,5,49 - Aramane Nagara
+ward_369_final.128,176,Bangalore South,,176 - Bangalore South,50,South,4,50 - Sarvabhouma Nagar
+ward_369_final.129,160,Sarvagnanagar,,160 - Sarvagnanagar,32,North,2,32 - Banaswadi
+ward_369_final.130,153,Yeshwanthapura,,153 - Yeshwanthapura,14,West,5,14 - Herohalli
+ward_369_final.131,165,Rajajinagar,,165 - Rajajinagar,59,West,5,59 - Bandi Reddy Circle Ward
+ward_369_final.132,167,Vijayanagar,,167 - Vijayanagar,82,West,5,82 - Attigupe
+ward_369_final.134,166,Govindraj Nagar,,166 - Govindraj Nagar,80,West,5,80 - Chandra Layout
+ward_369_final.136,169,Chickpet,,169 - Chickpet,35,Central,1,35 - Hombegowda Nagara
+ward_369_final.135,175,Bommanahalli,,175 - Bommanahalli,70,South,4,70 - Iblur
+ward_369_final.137,174,Mahadevapura,,174 - Mahadevapura,42,East,3,42 - Priyadarshini Ward
+ward_369_final.139,170,Basavanagudi,,170 - Basavanagudi,95,West,5,95 - Swamy Vivekananda Ward
+ward_369_final.138,177,Anekal,,177 - Anekal,32,South,4,32 - Kudlu
+ward_369_final.141,160,Sarvagnanagar,,160 - Sarvagnanagar,27,North,2,27 - K.G.Halli
+ward_369_final.142,172,B.T.M Layout,,172 - B.T.M Layout,25,South,4,25 - National Games Village
+ward_369_final.143,167,Vijayanagar,,167 - Vijayanagar,83,West,5,83 - Hampi Nagar
+ward_369_final.144,155,Dasarahalli,,155 - Dasarahalli,68,North,2,68 - Mallasandra
+ward_369_final.145,155,Dasarahalli,,155 - Dasarahalli,70,North,2,70 - Manjunatha Nagar
+ward_369_final.146,176,Bangalore South,,176 - Bangalore South,48,South,4,48 - Vasanthapura
+ward_369_final.147,165,Rajajinagar,,165 - Rajajinagar,63,West,5,63 - Rajajinagara
+ward_369_final.148,153,Yeshwanthapura,,153 - Yeshwanthapura,12,West,5,12 - Andrahalli
+ward_369_final.151,172,B.T.M Layout,,172 - B.T.M Layout,22,South,4,22 - S.G Palya
+ward_369_final.149,151,K.R. Pura,,151 - K.R. Pura,23,East,3,23 - Sangama Ward
+ward_369_final.150,153,Yeshwanthapura,,153 - Yeshwanthapura,21,West,5,21 - Mylasandra
+ward_369_final.232,159,Pulakeshinagar,,159 - Pulakeshinagar,46,North,2,46 - Sagayapuram
+ward_369_final.152,165,Rajajinagar,,165 - Rajajinagar,68,West,5,68 - Kamakshipalya
+ward_369_final.153,169,Chickpet,,169 - Chickpet,36,Central,1,36 - Someshwara Nagara
+ward_369_final.154,159,Pulakeshinagar,,159 - Pulakeshinagar,47,North,2,47 - Pulakeshi Nagar
+ward_369_final.155,172,B.T.M Layout,,172 - B.T.M Layout,23,South,4,23 - Lakkasandra
+ward_369_final.156,175,Bommanahalli,,175 - Bommanahalli,53,South,4,53 - Jaraganahalli
+ward_369_final.157,160,Sarvagnanagar,,160 - Sarvagnanagar,24,North,2,24 - HBR Layout
+ward_369_final.158,163,Shanthinagar,,163 - Shanthinagar,27,Central,1,27 - Ambedkarnagar
+ward_369_final.159,153,Yeshwanthapura,,153 - Yeshwanthapura,19,West,5,19 - Kengeri
+ward_369_final.160,173,Jayanagar,,173 - Jayanagar,12,South,4,12 - Pattabhirama Nagara
+ward_369_final.161,162,Shivajinagar,,162 - Shivajinagar,7,Central,1,7 - K Kamaraj Ward
+ward_369_final.162,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,33,West,5,33 - Lakshmi Devi Nagar
+ward_369_final.163,167,Vijayanagar,,167 - Vijayanagar,92,West,5,92 - Muneshwara Block
+ward_369_final.164,153,Yeshwanthapura,,153 - Yeshwanthapura,18,West,5,18 - Kengal Hanumanthaiah West
+ward_369_final.165,157,Malleshwaram,,157 - Malleshwaram,56,West,5,56 - Gayathri Nagara
+ward_369_final.166,157,Malleshwaram,,157 - Malleshwaram,55,West,5,55 - Subramanyanagara
+ward_369_final.167,174,Mahadevapura,,174 - Mahadevapura,32,East,3,32 - Channasandra
+ward_369_final.176,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,60,North,2,60 - Jalahalli
+ward_369_final.168,169,Chickpet,,169 - Chickpet,40,Central,1,40 - Ashoka Pillar
+ward_369_final.169,151,K.R. Pura,,151 - K.R. Pura,19,East,3,19 - K.S. Nissar Ahmed Ward
+ward_369_final.170,174,Mahadevapura,,174 - Mahadevapura,31,East,3,31 - Kadugodi
+ward_369_final.171,176,Bangalore South,,176 - Bangalore South,49,South,4,49 - Uttarahalli
+ward_369_final.180,167,Vijayanagar,,167 - Vijayanagar,90,West,5,90 - Krishnadevaraya ward
+ward_369_final.172,152,Byatarayanapura,,152 - Byatarayanapura,15,North,2,15 - Byatarayanapura
+ward_369_final.173,175,Bommanahalli,,175 - Bommanahalli,65,South,4,65 - Garvebavi Palya
+ward_369_final.174,153,Yeshwanthapura,,153 - Yeshwanthapura,13,West,5,13 - Nada prabhu Kempegowda Nagara
+ward_369_final.175,174,Mahadevapura,,174 - Mahadevapura,31,South,4,31 - Kasavanahalli
+ward_369_final.183,174,Mahadevapura,,174 - Mahadevapura,41,East,3,41 - Munnenkolalu
+ward_369_final.177,169,Chickpet,,169 - Chickpet,37,Central,1,37 - BHEL Ward
+ward_369_final.178,157,Malleshwaram,,157 - Malleshwaram,52,West,5,52 - Kodandarampura
+ward_369_final.187,175,Bommanahalli,,175 - Bommanahalli,71,South,4,71 - Agara
+ward_369_final.179,174,Mahadevapura,,174 - Mahadevapura,40,East,3,40 - Varthur
+ward_369_final.181,176,Bangalore South,,176 - Bangalore South,47,South,4,47 - Chandranagara
+ward_369_final.182,155,Dasarahalli,,155 - Dasarahalli,10,West,5,10 - Sunkadakatte
+ward_369_final.184,160,Sarvagnanagar,,160 - Sarvagnanagar,31,North,2,31 - Kalyanagar
+ward_369_final.185,176,Bangalore South,,176 - Bangalore South,46,South,4,46 - Yelachenahalli
+ward_369_final.186,176,Bangalore South,,176 - Bangalore South,37,South,4,37 - Yelenahalli
+ward_369_final.188,157,Malleshwaram,,157 - Malleshwaram,51,West,5,51 - Rajamahal
+ward_369_final.246,152,Byatarayanapura,,152 - Byatarayanapura,14,North,2,14 - Rajiv Gandhi Nagar
+ward_369_final.189,155,Dasarahalli,,155 - Dasarahalli,2,West,5,2 - Chokkasandra
+ward_369_final.190,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,31,West,5,31 - Freedom Fighter Ward
+ward_369_final.191,174,Mahadevapura,,174 - Mahadevapura,35,East,3,35 - Garudachar Palya
+ward_369_final.192,155,Dasarahalli,,155 - Dasarahalli,5,West,5,5 - Rajeshwarinagar
+ward_369_final.193,174,Mahadevapura,,174 - Mahadevapura,37,East,3,37 - Kundalahalli
+ward_369_final.206,166,Govindraj Nagar,,166 - Govindraj Nagar,74,West,5,74 - Pattegar Palya
+ward_369_final.194,153,Yeshwanthapura,,153 - Yeshwanthapura,11,West,5,11 - Dodda Bidarakallu
+ward_369_final.195,168,Chamrajapet,,168 - Chamrajapet,45,Central,1,45 - K.R Market
+ward_369_final.196,171,Padmanabanagar,,171 - Padmanabanagar,112,West,5,112 - Hosakerehalli
+ward_369_final.197,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,63,North,2,63 - J.P PARK
+ward_369_final.198,176,Bangalore South,,176 - Bangalore South,41,South,4,41 - Kothanur
+ward_369_final.199,163,Shanthinagar,,163 - Shanthinagar,22,Central,1,22 - Domluru
+ward_369_final.200,159,Pulakeshinagar,,159 - Pulakeshinagar,48,North,2,48 - S.K Garden
+ward_369_final.201,162,Shivajinagar,,162 - Shivajinagar,6,Central,1,6 - Bharathi Nagar
+ward_369_final.202,172,B.T.M Layout,,172 - B.T.M Layout,17,South,4,17 - N.S Palya
+ward_369_final.203,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,32,West,5,32 - Laggere
+ward_369_final.204,170,Basavanagudi,,170 - Basavanagudi,100,West,5,100 - Srinagar
+ward_369_final.205,164,Gandhinagara,,164 - Gandhinagara,60,Central,1,60 - Seshadripuram
+ward_369_final.249,169,Chickpet,,169 - Chickpet,34,Central,1,34 - D.V Gundappa Ward
+ward_369_final.207,170,Basavanagudi,,170 - Basavanagudi,96,West,5,96 - Kathriguppe
+ward_369_final.208,161,C.V. Raman Nagar,,161 - C.V. Raman Nagar,10,Central,1,10 - Cox Town
+ward_369_final.209,153,Yeshwanthapura,,153 - Yeshwanthapura,17,West,5,17 - Nagadevanahalli
+ward_369_final.212,163,Shanthinagar,,163 - Shanthinagar,30,Central,1,30 - Vinayakanagar
+ward_369_final.210,174,Mahadevapura,,174 - Mahadevapura,34,East,3,34 - Kaveri Nagara
+ward_369_final.213,169,Chickpet,,169 - Chickpet,39,Central,1,39 - Venkat Reddy Nagara
+ward_369_final.211,158,Hebbal,,158 - Hebbal,50,North,2,50 - Dinnur
+ward_369_final.255,159,Pulakeshinagar,,159 - Pulakeshinagar,44,North,2,44 - Doddanna Nagar
+ward_369_final.214,155,Dasarahalli,,155 - Dasarahalli,66,North,2,66 - Kammagondanahalli
+ward_369_final.216,163,Shanthinagar,,163 - Shanthinagar,31,Central,1,31 - Shanthinagar
+ward_369_final.215,158,Hebbal,,158 - Hebbal,59,North,2,59 - Geddalahalli
+ward_369_final.218,160,Sarvagnanagar,,160 - Sarvagnanagar,26,North,2,26 - Samadhana Nagar
+ward_369_final.219,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,62,North,2,62 - Brundavana Nagara
+ward_369_final.220,170,Basavanagudi,,170 - Basavanagudi,103,West,5,103 - N.R Colony
+ward_369_final.221,170,Basavanagudi,,170 - Basavanagudi,104,West,5,104 - Thyagarajnagar
+ward_369_final.222,171,Padmanabanagar,,171 - Padmanabanagar,105,West,5,105 - Yediyuru
+ward_369_final.223,170,Basavanagudi,,170 - Basavanagudi,99,West,5,99 - T.R Shamanna Nagar
+ward_369_final.227,160,Sarvagnanagar,,160 - Sarvagnanagar,28,North,2,28 - Venkateshpuram
+ward_369_final.224,170,Basavanagudi,,170 - Basavanagudi,101,West,5,101 - Kempambudhi Ward
+ward_369_final.225,163,Shanthinagar,,163 - Shanthinagar,25,Central,1,25 - Ashokanagar
+ward_369_final.226,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,64,North,2,64 - Yeshwanthpura
+ward_369_final.228,160,Sarvagnanagar,,160 - Sarvagnanagar,36,North,2,36 - Maruthi Seva Nagara
+ward_369_final.229,171,Padmanabanagar,,171 - Padmanabanagar,111,West,5,111 - Ittamadu
+ward_369_final.230,171,Padmanabanagar,,171 - Padmanabanagar,109,West,5,109 - Kamakya Layout
+ward_369_final.231,171,Padmanabanagar,,171 - Padmanabanagar,110,West,5,110 - Chikkalasandra
+ward_369_final.233,164,Gandhinagara,,164 - Gandhinagara,61,Central,1,61 - Dattatreya Ward
+ward_369_final.262,175,Bommanahalli,,175 - Bommanahalli,58,South,4,58 - Arakere
+ward_369_final.234,151,K.R. Pura,,151 - K.R. Pura,22,East,3,22 - Mahadevapura
+ward_369_final.235,159,Pulakeshinagar,,159 - Pulakeshinagar,38,North,2,38 - Shampura
+ward_369_final.236,158,Hebbal,,158 - Hebbal,57,North,2,57 - Bhoopasandra
+ward_369_final.237,169,Chickpet,,169 - Chickpet,42,Central,1,42 - Sunkenahalli
+ward_369_final.238,171,Padmanabanagar,,171 - Padmanabanagar,106,West,5,106 - Devagiri Temple Ward
+ward_369_final.239,171,Padmanabanagar,,171 - Padmanabanagar,108,West,5,108 - Ganesh Mandira Ward
+ward_369_final.240,166,Govindraj Nagar,,166 - Govindraj Nagar,76,West,5,76 - Moodalapalya
+ward_369_final.241,151,K.R. Pura,,151 - K.R. Pura,21,East,3,21 - Uday Nagar
+ward_369_final.242,167,Vijayanagar,,167 - Vijayanagar,91,West,5,91 - Gali Anjaneya Temple Ward
+ward_369_final.243,156,Mahalakshmi Layout,,156 - Mahalakshmi Layout,40,West,5,40 - Mahalakshmipuram
+ward_369_final.244,175,Bommanahalli,,175 - Bommanahalli,56,South,4,56 - Doresanipalya
+ward_369_final.245,158,Hebbal,,158 - Hebbal,56,North,2,56 - Hebbal
+ward_369_final.247,174,Mahadevapura,,174 - Mahadevapura,38,East,3,38 - Whitefield
+ward_369_final.248,169,Chickpet,,169 - Chickpet,32,Central,1,32 - SilverJubilee Park Ward
+ward_369_final.250,158,Hebbal,,158 - Hebbal,52,North,2,52 - Vishwanatha Nagenahalli
+ward_369_final.273,160,Sarvagnanagar,,160 - Sarvagnanagar,29,North,2,29 - Lingarajpura
+ward_369_final.251,160,Sarvagnanagar,,160 - Sarvagnanagar,23,North,2,23 - Hennur
+ward_369_final.274,160,Sarvagnanagar,,160 - Sarvagnanagar,33,North,2,33 - HRBR Layout
+ward_369_final.252,174,Mahadevapura,,174 - Mahadevapura,50,East,3,50 - Gunjur
+ward_369_final.253,175,Bommanahalli,,175 - Bommanahalli,57,South,4,57 - Hulimavu
+ward_369_final.254,150,Yelahanka,,150 - Yelahanka,6,North,2,6 - Doddabettahalli
+ward_369_final.256,168,Chamrajapet,,168 - Chamrajapet,44,Central,1,44 - Chamarajpet
+ward_369_final.275,160,Sarvagnanagar,,160 - Sarvagnanagar,30,North,2,30 - Kacharakanahalli
+ward_369_final.257,158,Hebbal,,158 - Hebbal,55,North,2,55 - Ganganagar
+ward_369_final.258,158,Hebbal,,158 - Hebbal,54,North,2,54 - Gangenahalli
+ward_369_final.259,172,B.T.M Layout,,172 - B.T.M Layout,28,South,4,28 - Kormangala East
+ward_369_final.276,160,Sarvagnanagar,,160 - Sarvagnanagar,22,North,2,22 - Nagavara
+ward_369_final.260,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,30,West,5,30 - Kempegowda Layout
+ward_369_final.261,156,Mahalakshmi Layout,,156 - Mahalakshmi Layout,43,West,5,43 - Kethamaranahalli
+ward_369_final.263,155,Dasarahalli,,155 - Dasarahalli,1,West,5,1 - Nagasandra
+ward_369_final.264,166,Govindraj Nagar,,166 - Govindraj Nagar,72,West,5,72 - Kaveripura
+ward_369_final.265,156,Mahalakshmi Layout,,156 - Mahalakshmi Layout,45,West,5,45 - Shakthi Ganapathi Nagara
+ward_369_final.266,166,Govindraj Nagar,,166 - Govindraj Nagar,78,West,5,78 - Anubhava Nagara
+ward_369_final.279,150,Yelahanka,,150 - Yelahanka,4,North,2,4 - Nyayanga Badavane
+ward_369_final.267,152,Byatarayanapura,,152 - Byatarayanapura,8,North,2,8 - Singapura
+ward_369_final.281,167,Vijayanagar,,167 - Vijayanagar,84,West,5,84 - Hosahalli
+ward_369_final.268,150,Yelahanka,,150 - Yelahanka,1,North,2,1 - Raja Kempegowda Ward
+ward_369_final.269,167,Vijayanagar,,167 - Vijayanagar,94,West,5,94 - Deepanjali Nagara
+ward_369_final.270,176,Bangalore South,,176 - Bangalore South,38,South,4,38 - Doddakammanahalli
+ward_369_final.271,152,Byatarayanapura,,152 - Byatarayanapura,10,North,2,10 - Vidyaranyapura
+ward_369_final.272,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,29,West,5,29 - Chowdeshwari Nagar
+ward_369_final.277,161,C.V. Raman Nagar,,161 - C.V. Raman Nagar,15,Central,1,15 - Indiranagar
+ward_369_final.278,151,K.R. Pura,,151 - K.R. Pura,13,East,3,13 - Devasandra
+ward_369_final.280,152,Byatarayanapura,,152 - Byatarayanapura,18,North,2,18 - Kempapura
+ward_369_final.282,175,Bommanahalli,,175 - Bommanahalli,66,South,4,66 - Singasandra
+ward_369_final.283,159,Pulakeshinagar,,159 - Pulakeshinagar,43,North,2,43 - Varalakshmi Nagar
+ward_369_final.284,173,Jayanagar,,173 - Jayanagar,16,South,4,16 - Sarakki
+ward_369_final.285,173,Jayanagar,,173 - Jayanagar,15,South,4,15 - Shakambarinagara
+ward_369_final.293,161,C.V. Raman Nagar,,161 - C.V. Raman Nagar,19,Central,1,19 - Jeevan Bhimanagar
+ward_369_final.286,152,Byatarayanapura,,152 - Byatarayanapura,20,North,2,20 - Sampigehalli
+ward_369_final.287,171,Padmanabanagar,,171 - Padmanabanagar,3,South,4,3 - Kumaraswamy Layout
+ward_369_final.288,155,Dasarahalli,,155 - Dasarahalli,65,North,2,65 - Abbigere
+ward_369_final.289,175,Bommanahalli,,175 - Bommanahalli,67,South,4,67 - Bandepalya
+ward_369_final.290,161,C.V. Raman Nagar,,161 - C.V. Raman Nagar,18,Central,1,18 - G.M Palya
+ward_369_final.294,175,Bommanahalli,,175 - Bommanahalli,68,South,4,68 - Mangammana Palya
+ward_369_final.291,152,Byatarayanapura,,152 - Byatarayanapura,12,North,2,12 - Thindlu
+ward_369_final.303,166,Govindraj Nagar,,166 - Govindraj Nagar,75,West,5,75 - Marenahalli West
+ward_369_final.292,161,C.V. Raman Nagar,,161 - C.V. Raman Nagar,21,Central,1,21 - Konena Agrahara
+ward_369_final.295,155,Dasarahalli,,155 - Dasarahalli,6,West,5,6 - Shivapura
+ward_369_final.308,164,Gandhinagara,,164 - Gandhinagara,58,Central,1,58 - Chickpete
+ward_369_final.296,161,C.V. Raman Nagar,,161 - C.V. Raman Nagar,16,Central,1,16 - New Thippasandra
+ward_369_final.297,156,Mahalakshmi Layout,,156 - Mahalakshmi Layout,42,West,5,42 - Raja Mayura Varma Ward
+ward_369_final.298,156,Mahalakshmi Layout,,156 - Mahalakshmi Layout,44,West,5,44 - Shankar Mutt
+ward_369_final.299,174,Mahadevapura,,174 - Mahadevapura,36,East,3,36 - Bharath Aikya Ward
+ward_369_final.311,168,Chamrajapet,,168 - Chamrajapet,51,Central,1,51 - Old Guddadahalli
+ward_369_final.300,174,Mahadevapura,,174 - Mahadevapura,43,East,3,43 - Dodda Nekkundi
+ward_369_final.301,151,K.R. Pura,,151 - K.R. Pura,9,East,3,9 - Bhattarahalli
+ward_369_final.302,162,Shivajinagar,,162 - Shivajinagar,3,Central,1,3 - Vasanth Nagar
+ward_369_final.304,156,Mahalakshmi Layout,,156 - Mahalakshmi Layout,36,West,5,36 - Nalwadi Krishnaraja Wadiyar Ward
+ward_369_final.305,156,Mahalakshmi Layout,,156 - Mahalakshmi Layout,37,West,5,37 - Dr. Puneeth Rajkumar Ward
+ward_369_final.306,162,Shivajinagar,,162 - Shivajinagar,2,Central,1,2 - Jayamahal
+ward_369_final.307,163,Shanthinagar,,163 - Shanthinagar,28,Central,1,28 - Neelasandra
+ward_369_final.309,176,Bangalore South,,176 - Bangalore South,35,South,4,35 - Vishwapriya Nagara
+ward_369_final.312,175,Bommanahalli,,175 - Bommanahalli,69,South,4,69 - Hosapalya
+ward_369_final.310,164,Gandhinagara,,164 - Gandhinagara,59,Central,1,59 - Nehru Nagar
+ward_369_final.313,151,K.R. Pura,,151 - K.R. Pura,26,East,3,26 - Jagadish Nagar
+ward_369_final.314,168,Chamrajapet,,168 - Chamrajapet,53,Central,1,53 - Rayapuram
+ward_369_final.315,176,Bangalore South,,176 - Bangalore South,33,South,4,33 - Naganathapura
+ward_369_final.316,167,Vijayanagar,,167 - Vijayanagar,85,West,5,85 - Adi Chunchanagiri Ward
+ward_369_final.317,168,Chamrajapet,,168 - Chamrajapet,52,Central,1,52 - Padarayanapura
+ward_369_final.318,157,Malleshwaram,,157 - Malleshwaram,53,West,5,53 - Malleshwaram
+ward_369_final.319,172,B.T.M Layout,,172 - B.T.M Layout,26,South,4,26 - Ejipura
+ward_369_final.320,161,C.V. Raman Nagar,,161 - C.V. Raman Nagar,11,Central,1,11 - Old Baiyappanahalli
+ward_369_final.321,151,K.R. Pura,,151 - K.R. Pura,12,East,3,12 - Chikka Devasandra
+ward_369_final.328,173,Jayanagar,,173 - Jayanagar,11,South,4,11 - Jayanagar East
+ward_369_final.322,161,C.V. Raman Nagar,,161 - C.V. Raman Nagar,12,Central,1,12 - Kasturi Nagar
+ward_369_final.329,163,Shanthinagar,,163 - Shanthinagar,26,Central,1,26 - Vannarpet
+ward_369_final.323,168,Chamrajapet,,168 - Chamrajapet,49,Central,1,49 - Kasturbha Nagar
+ward_369_final.333,174,Mahadevapura,,174 - Mahadevapura,44,East,3,44 - Ashwath Nagar
+ward_369_final.324,151,K.R. Pura,,151 - K.R. Pura,3,East,3,3 - Chellakere
+ward_369_final.325,168,Chamrajapet,,168 - Chamrajapet,48,Central,1,48 - Azad Nagar
+ward_369_final.326,175,Bommanahalli,,175 - Bommanahalli,72,South,4,72 - HSR Layout
+ward_369_final.336,164,Gandhinagara,,164 - Gandhinagara,62,Central,1,62 - Swatantra Palya Ward
+ward_369_final.327,176,Bangalore South,,176 - Bangalore South,34,South,4,34 - Chikkathoguru
+ward_369_final.330,175,Bommanahalli,,175 - Bommanahalli,61,South,4,61 - Kodi Chikkanahalli
+ward_369_final.337,172,B.T.M Layout,,172 - B.T.M Layout,30,South,4,30 - Jakkasandra
+ward_369_final.331,169,Chickpet,,169 - Chickpet,38,Central,1,38 - Kanakanapalya
+ward_369_final.332,155,Dasarahalli,,155 - Dasarahalli,67,North,2,67 - Shettihalli
+ward_369_final.334,150,Yelahanka,,150 - Yelahanka,7,North,2,7 - Attur
+ward_369_final.335,165,Rajajinagar,,165 - Rajajinagar,62,West,5,62 - Rama Mandira
+ward_369_final.338,165,Rajajinagar,,165 - Rajajinagar,67,West,5,67 - Basaveshwara Nagara
+ward_369_final.339,164,Gandhinagara,,164 - Gandhinagara,56,Central,1,56 - Gopalpura
+ward_369_final.340,164,Gandhinagara,,164 - Gandhinagara,57,Central,1,57 - Cottonpete
+ward_369_final.341,164,Gandhinagara,,164 - Gandhinagara,54,Central,1,54 - Binnypete
+ward_369_final.342,156,Mahalakshmi Layout,,156 - Mahalakshmi Layout,39,West,5,39 - Jai Maruthi Nagar
+ward_369_final.343,175,Bommanahalli,,175 - Bommanahalli,60,South,4,60 - Bilekahalli
+ward_369_final.344,168,Chamrajapet,,168 - Chamrajapet,47,Central,1,47 - IPD Salappa Ward
+ward_369_final.345,175,Bommanahalli,,175 - Bommanahalli,64,South,4,64 - Hongasandra
+ward_369_final.346,168,Chamrajapet,,168 - Chamrajapet,50,Central,1,50 - JJR Nagara
+ward_369_final.347,175,Bommanahalli,,175 - Bommanahalli,63,South,4,63 - Bommanahalli
+ward_369_final.348,154,Rajarajeshwarinagar,,154 - Rajarajeshwarinagar,61,North,2,61 - HMT Ward
+ward_369_final.349,173,Jayanagar,,173 - Jayanagar,14,South,4,14 - J.P Nagar
+ward_369_final.350,174,Mahadevapura,,174 - Mahadevapura,30,East,3,30 - Belathur
+ward_369_final.351,156,Mahalakshmi Layout,,156 - Mahalakshmi Layout,46,West,5,46 - Kamalanagara
+ward_369_final.352,156,Mahalakshmi Layout,,156 - Mahalakshmi Layout,47,West,5,47 - Vrishabhavathi Nagar
+ward_369_final.353,170,Basavanagudi,,170 - Basavanagudi,98,West,5,98 - Ashoka Nagara
+ward_369_final.354,158,Hebbal,,158 - Hebbal,51,North,2,51 - Manorayanapalya
+ward_369_final.355,174,Mahadevapura,,174 - Mahadevapura,48,East,3,48 - Panathur
+ward_369_final.356,158,Hebbal,,158 - Hebbal,49,North,2,49 - Jaya Chamarajendra Nagara
+ward_369_final.357,151,K.R. Pura,,151 - K.R. Pura,6,East,3,6 - Kalkere
+ward_369_final.358,155,Dasarahalli,,155 - Dasarahalli,8,West,5,8 - Hegganahalli
+ward_369_final.359,157,Malleshwaram,,157 - Malleshwaram,50,West,5,50 - Sadashiva Nagara
+ward_369_final.360,165,Rajajinagar,,165 - Rajajinagar,61,West,5,61 - Da.Ra. Bendre Ward
+ward_369_final.361,151,K.R. Pura,,151 - K.R. Pura,7,East,3,7 - K Chennasandra
+ward_369_final.362,151,K.R. Pura,,151 - K.R. Pura,17,East,3,17 - Vijinapura
+ward_369_final.363,151,K.R. Pura,,151 - K.R. Pura,24,East,3,24 - Vignananagara
+ward_369_final.364,152,Byatarayanapura,,152 - Byatarayanapura,19,North,2,19 - Thanisandra
+ward_369_final.365,152,Byatarayanapura,,152 - Byatarayanapura,17,North,2,17 - Jakkur
+ward_369_final.366,172,B.T.M Layout,,172 - B.T.M Layout,24,South,4,24 - A Adugodi
+ward_369_final.367,152,Byatarayanapura,,152 - Byatarayanapura,9,North,2,9 - Kuvempunagara
+ward_369_final.368,152,Byatarayanapura,,152 - Byatarayanapura,11,North,2,11 - Doddabommasandra
+ward_369_final.369,158,Hebbal,,158 - Hebbal,53,North,2,53 - R.T Nagar
