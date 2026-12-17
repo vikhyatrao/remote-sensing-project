@@ -6,7 +6,7 @@
 \setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
 \onehalfspacing
 
-\title{\textbf{Ward-Level Land Surface Temperature (LST) Analysis for Bengaluru}\\[0.4em]\large For the years 2024-25}
+\title{\textbf{Ward-Level Land Surface Temperature (LST) Analysis for Bengaluru}\\[0.4em]\large (2024-25)}
 \author{Vikhyat Rao}
 \date{December 2026}
 
@@ -234,32 +234,48 @@ Local Moran's $I$ (Table~\ref{tab:lisa}, Figure~\ref{fig:lisa}) agrees closely, 
 
 \section{Conclusion}
 
-Bengaluru's surface heat is spatially clustered rather than random (Moran's I $\approx$ 0.45–0.47 for summer and post-monsoon LST), and the clusters are explained mainly by what covers the ground and how green it is, not by built-up area alone.
+Across Bengaluru's 369 wards, surface heat is not randomly distributed. It clusters spatially (Moran's $I = 0.45$ for summer LST and $0.47$ post-monsoon, both strongly significant), it concentrates in 29 wards that are hot spots in both seasons, and ward-to-ward differences track greenness far more closely than they track built-up share. Summer LST averages $39.0\,^\circ\text{C}$ citywide (range 35.3--42.0) with built-up fraction explaining only $3\%$ of the variation ($R^2=0.03$) against $36\%$ for greenness ($R^2$). After the monsoon, every ward cools (mean $-4.7\,^\circ\text{C}$), but built-up fraction becomes a strong predictor ($R^2=0.50$) and the size of that cooling is explained almost entirely by how much greener a ward became ($R^2=0.71$). Water, present in only 92 of 369 wards in summer, shows no robust ward-level association with LST once rank-based tests are applied ($\rho=-0.08$, $p=0.45$).
 
-\subsection{What drives high surface temperature.}
-In summer, LST is high almost everywhere (mean $39.0\,^\circ\text{C}$), and built-up fraction explains little of the ward-to-ward difference ($R^2 = 0.03$). Greenness explains considerably more ($R^2 = 0.36$), and the two together explain $54\%$. After the monsoon, built-up fraction becomes a strong predictor ($R^2 = 0.50$), and the seasonal rise in NDVI explains most of the seasonal cooling ($R^2 = 0.71$). The data are consistent with dry, unbuilt land heating almost as much as built surfaces in summer, while wet soil and regrowing vegetation cool it after the rains. This is correlational, and NDVI cannot separate shading, evaporation and soil moisture. The 29 persistent hot spots, concentrated in Central and North Bengaluru, are small ($0.67\,\text{km}^2$ on average), densely built ($92\%$ built-up), sparsely green (NDVI $0.17$, $6\%$ tree cover) and $1.2\,^\circ\text{C}$ hotter than the city mean in summer. They also receive the least seasonal relief.
-
+\subsection{What drives high surface temperature}
+In summer, LST is high almost everywhere, and built-up fraction alone explains little of the ward-to-ward difference; greenness explains considerably more, and the two together explain $54\%$ of the variance ($60\%$ with summer water added). After the monsoon, built-up fraction and greenness both matter, but it is the \emph{change} in greenness between seasons that best explains the \emph{change} in temperature. The data are consistent with dry, unbuilt land heating almost as much as built surfaces in summer, while wet soil and regrowing vegetation cool it after the rains --- a correlational pattern, since NDVI cannot separate shading, evaporation and soil moisture as distinct mechanisms. The 29 persistent hot spots, concentrated in Central and North Bengaluru, are small ($0.67\,\text{km}^2$ on average against $1.95\,\text{km}^2$ citywide), densely built ($92.2\%$ against $77.5\%$), sparsely green (NDVI $0.17$ against $0.23$) and $1.2\,^\circ\text{C}$ hotter than the city mean in summer. They also receive the least seasonal relief of any wards in the city.
 
 \subsection{What cool wards have in common}
-The coolest wards, such as Sadashiva Nagara ($35.3\,^\circ\text{C}$ in summer, $60\%$ tree cover, NDVI $0.45$), combine high canopy cover and greenness with a lower built-up share. Wards that are cold spots in both seasons average $61\%$ built-up and $30\%$ tree cover, against $78\%$ and $14\%$ citywide. Water adds a modest benefit in some wards, but it covers under $1\%$ of most wards, and our ward-level analysis finds no robust association with LST. These wards are cool in summer, when the city is hottest, which is the season that matters most for heat exposure.
+The coolest wards, such as Sadashiva Nagara ($35.3\,^\circ\text{C}$ in summer, NDVI $0.45$), combine high greenness with a lower built-up share. Wards that are cold spots in both seasons average markedly less built-up area and more tree cover than the city as a whole. Water appears to help in a handful of wards with substantial water cover, but it is present in too few wards, and in too small a share of most of them, to draw a general conclusion. These patterns hold in summer, the season in which the whole city is hottest and in which the difference between a cool ward and a hot one matters most for heat exposure.
 
+\subsection{Why this matters now}
+This local pattern sits inside a much larger one. November 2026 became the first calendar month on record with a global average surface temperature more than $2\,^\circ\text{C}$ above pre-industrial levels, and the warmest November on record by a wide margin, surpassing the previous record (2023) by roughly $0.3\,^\circ\text{C}$.\footnote{Copernicus Climate Change Service (C3S/ECMWF) data, as reported in \href{https://www.accuweather.com/en/climate/november-sets-global-heat-record-as-us-wraps-warmest-fall-in-132-years/1971682}{AccuWeather, December 2026}.} The $2\,^\circ\text{C}$ figure is the long-term limit set by the Paris Agreement, measured there as a multi-decade average rather than a single month, so one month crossing it does not mean that limit has been breached outright --- but it is a stark preview of what crossing it would feel like, arriving, by some accounts, years earlier than expected. Cities do not experience a global average directly; they experience it unevenly, filtered through exactly the kind of built-up, green and water patterns this study measures. Ward-level heat data of the kind presented here is one of the few tools available to translate a global number like $2\,^\circ\text{C}$ into a specific, local answer to the question: which few square kilometres need attention first?
 
-
-\subsection{Lessons for built-up wards and new development}
-Our data do not test interventions, but the patterns point in a consistent direction:
+\subsection{Towards mitigation in the hot spots}
+This analysis does not test interventions, and nothing below should be read as a measured estimate of how much cooling any action would produce. But the patterns point in a consistent direction, and the 29 persistent hot spots are a natural starting list:
 \begin{itemize}[leftmargin=1.5em, itemsep=0.4em]
-    \item The dense wards cool the least after the monsoon, so greening them is the most suitable action. Priorities would be street and park trees, retained canopy, and vegetated or reflective surfaces where space is scarce.
-    \item Summer heat depends on the condition of the unbuilt land. Leaving land bare or dry may do little, so new neighborhoods should keep and maintain vegetated open space rather than only reduce the build-up share.
-    \item Lakes and tanks may help locally, but their effect should be tested with distance-to-water analysis rather than ward fractions.
-    \item The 29 persistent hot spots are the natural first candidates for field study and targeted action.
+    \item \textbf{Greening the densest wards first.} The 29 persistent hot spots average $92\%$ built-up and $0.17$ NDVI; they are also the wards that cool least once the rains arrive. Street and park trees, retained canopy, and vegetated or reflective surfaces where ground space is scarce (green roofs, shaded bus stops and parking) are the most directly indicated response.
+    \item \textbf{Treating unbuilt land as infrastructure, not spare land.} Because summer heat tracks the condition of unbuilt land more than the built-up share itself, leaving land bare or fallow appears to offer little protection. Maintaining vegetated open space, rather than simply capping building density, is the implication for new development on the city's edge.
+    \item \textbf{Testing water's role properly before relying on it.} Lakes and tanks may help locally, but ward-level water fraction is too coarse to confirm it; a distance-to-water analysis would be a better test before water bodies are counted on as a cooling strategy.
+    \item \textbf{Closing the tree-data gap.} The BBMP tree census, used here only for context, does not cover roughly $18\%$ of the city's area, including major green spaces such as Lalbagh and Cubbon Park that fall under a different authority. Any ward-level greening programme will need a canopy inventory that is complete across jurisdictions, not just within the enumerating department's remit.
 \end{itemize}
+All conclusions are derived from a two-year satellite snapshot of surface temperature and not proven by using causal tests. However, it is a reproducible and verifiable starting point for where a heat-mitigation programme in Bengaluru could look first.
 
 
-\section*{Data}
-Public datasets such as the Landsat 8/9, Sentinel 2 and ESA WorldCover were derived from rasters using Google Earth Engine. 
+\section*{Data and Code Availability}
+Public datasets (Landsat 8/9, Sentinel-2, ESA WorldCover) were processed in Google Earth Engine. The Earth Engine script, Python analysis script, and 2025 ward boundaries are available at: \href{https://github.com/vikhyatrao/remote-sensing-project}{github.com/vikhyatrao/remote-sensing-project}.
 
-The GEE script, Python analysis script and 2025 delimited ward boundaries are available in the following github repository : \href{https://github.com/vikhyatrao/remote-sensing-project}{Link}
 
+\section*{Acknowledgements}
+I would like to thank Ujaval Gandhi's \emph{Spatial Thoughts}  \href{https://www.youtube.com/@SpatialThoughts}{Youtube channel} for freely available tutorials on Google Earth Engine and remote
+sensing that were instructive while developing the technical pipeline for
+this project. I would also like to thank Abhinav Bharadwaj
+(\href{https://www.abhinavbhardwaj.com/}{Website}), an architect and computational designer, for his visual work
+that was inspiring in thinking about how geospatial data can be presented.
+
+\section*{Declaration of AI Use}
+During the preparation of this work, I used Kimi K2 and Claude to assist with
+writing and debugging the Google Earth Engine and Python analysis code,
+running statistical computations and generating figures. 
+
+This study was born out of my own curiosity to understand the harrowing effects of climate change and view it through the lens of my city -- in the hopes of doing something, someday. I designed the study, chose the data sources and analytical methods. I thoroughly verified all results as well as personally visiting a few lakes and forest areas to determine if my satellite pixel coordinates were accurate. I take full responsibility for the content and conclusions of this paper.
+
+
+\appendix
 \section{Persistent hot-spot wards}
 Wards that are Gi$^*$ hot spots ($z\ge1.96$) in both summer and post-monsoon LST.
 {\small
